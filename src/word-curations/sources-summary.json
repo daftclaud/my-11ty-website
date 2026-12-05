@@ -1,5 +1,5 @@
 {
-  "total_entries": 3339,
+  "total_entries": 3340,
   "unique_sources": 138,
   "categories": {
     "Personal": {
@@ -106,11 +106,11 @@
       }
     },
     "Web/Social/Apps": {
-      "total": 58,
+      "total": 59,
       "sources": {
         "TikTok": 30,
         "Wordle": 10,
-        "Reddit": 5,
+        "Reddit": 6,
         "AltavozMX": 1,
         "ChatGPT": 5,
         "Definition of imbue": 1,
