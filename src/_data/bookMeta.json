@@ -550,5 +550,17 @@
     "publishedYear": 2020,
     "blurbEn": "Nora Seed finds herself in a library between life and death, where each book offers a chance to experience a different life she might have lived.",
     "blurbEs": "Nora Seed se encuentra en una biblioteca entre la vida y la muerte, donde cada libro le ofrece la oportunidad de vivir una vida distinta que pudo haber tenido."
+  },
+  "Children of Strife - Novel by Adrian Tchaikovsky": {
+    "genres": ["Science Fiction", "Space Opera"],
+    "publishedYear": 2025,
+    "blurbEn": "A crew of humans, spiders, and a mantis shrimp captain rediscovers a terraformed world and an ancient ark, only for Alis to wake and find nearly everyone gone — lost to whatever lies aboard the vessel below.",
+    "blurbEs": "Una tripulación de humanos, arañas y un capitán camarón mantis redescubre un mundo terraformado y un arca antigua, hasta que Alis despierta y descubre que casi todos han desaparecido en lo que aguarda a bordo."
+  },
+  "Days at the Morisaki Bookshop - Novel by Satoshi Yagisawa": {
+    "genres": ["Literary Fiction", "Contemporary Fiction"],
+    "publishedYear": 2010,
+    "blurbEn": "Heartbroken and adrift, twenty-five-year-old Takako moves into the tiny upstairs room of her uncle's crumbling secondhand bookshop in Tokyo's Jimbocho district, where the quiet rhythms of books and unexpected connections slowly bring her back to life.",
+    "blurbEs": "Con el corazón roto y sin rumbo, Takako se muda al pequeño cuarto del piso de arriba de la vieja librería de segunda mano de su tío en el barrio tokiota de Jimbocho, donde el ritmo tranquilo de los libros y conexiones inesperadas la devuelven poco a poco a la vida."
   }
 }

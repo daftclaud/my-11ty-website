@@ -101,6 +101,7 @@ const curatedBooksByYear = [
       { title: 'Between Two Fires', author: 'Christopher Buehlman' },
       { title: 'Lonesome Dove', author: 'Larry McMurtry' },
       { title: 'The Midnight Library', author: 'Matt Haig' },
+      { title: 'Children of Strife', author: 'Adrian Tchaikovsky' },
     ],
   },
   {
@@ -204,8 +205,8 @@ const curatedBooksByYear = [
 
 const currentlyReading = [
   {
-    title: 'Children of Strife',
-    author: 'Adrian Tchaikovsky',
+    title: 'Days at the Morisaki Bookshop',
+    author: 'Satoshi Yagisawa',
   },
 ];
 
