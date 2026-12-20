@@ -10,6 +10,7 @@
   },
   "home": {
     "heroTitle": "Welcome to My Personal Website!",
+    "pageTitle": "Home",
     "welcome": "Hello! Welcome to my awesome personal homepage. This site is all about me and my interests.",
     "checkoutWords": "Check out my",
     "wordCurationsPage": "Word Curations",

@@ -115,48 +115,47 @@ async function fetchRocketLeagueStats() {
     
     console.log('🌐 Navigating to profile page...');
     await page.goto('https://rocketleague.tracker.network/rocket-league/profile/epic/TKNclaudette/overview', {
-      waitUntil: 'networkidle2',
-      timeout: 60000
+      waitUntil: 'domcontentloaded',
+      timeout: 30000,
     });
 
-    // The page is a Vue SPA: the initial HTML has an empty Vuex store
-    // ("isLoaded":false, "segments":[]). Stats are injected into the DOM only
-    // after the JS bundle fires XHR calls and hydrates the store. A fixed sleep
-    // is unreliable on GitHub-hosted runners where those calls can be slow or
-    // stalled by Cloudflare's bot-mitigation iframe.
-    //
-    // Strategy: poll for a DOM element that only exists once stats have
-    // rendered, with a generous timeout. Fall back to the timed wait so local
-    // dev still works if the selector ever changes.
+    // tracker.network keeps making background requests and can keep the page in a
+    // perpetual "networkidle2" state even when the actual stats content has already
+    // rendered. Waiting on the DOM is much more reliable for this site.
     console.log('⏳ Waiting for stats to render in DOM...');
-    const STATS_SELECTOR = '.segment.ranked:not(.empty), [class*="rank-tier"] img, .stat-value, .value';
-    const RANKED_DUEL_SELECTOR = '.segment--standard';
+    const STAT_TEXT_CHECK = `
+      () => {
+        const text = document.body ? (document.body.innerText || '') : '';
+        return text.includes('Ranked Duel 1v1') ||
+               text.includes('Peak Rating') ||
+               text.includes('peak-rating') ||
+               !!document.querySelector('[class*="peak-rating"]');
+      }
+    `;
     const POLL_INTERVAL_MS = 1000;
     const MAX_WAIT_MS = 45000;
 
-    const statsRendered = await (async () => {
-      const start = Date.now();
-      while (Date.now() - start < MAX_WAIT_MS) {
-        // Check whether "Ranked Duel 1v1" text is now present in the DOM
-        const found = await page.evaluate(() => {
-          return document.body.innerText.includes('Ranked Duel 1v1') ||
-                 document.body.innerText.includes('peak-rating') ||
-                 !!document.querySelector('[class*="peak-rating"]');
-        });
-        if (found) {
-          console.log(`  ✓ Stats content detected after ~${Math.round((Date.now() - start) / 1000)}s`);
-          return true;
-        }
-        await new Promise(r => setTimeout(r, POLL_INTERVAL_MS));
+    let statsRendered = false;
+    const start = Date.now();
+    while (Date.now() - start < MAX_WAIT_MS) {
+      try {
+        statsRendered = await page.evaluate(new Function(`return ${STAT_TEXT_CHECK}`)());
+      } catch {
+        statsRendered = false;
       }
-      return false;
-    })();
+
+      if (statsRendered) {
+        console.log(`  ✓ Stats content detected after ~${Math.round((Date.now() - start) / 1000)}s`);
+        break;
+      }
+      await new Promise(r => setTimeout(r, POLL_INTERVAL_MS));
+    }
 
     if (!statsRendered) {
       console.warn('  ⚠️ Timed out waiting for stats content; proceeding with current DOM (may be incomplete)');
     }
 
-    // Extra short settle time after detection to let adjacent DOM nodes finish
+    // Extra short settle time after detection to let adjacent DOM nodes finish.
     await new Promise(resolve => setTimeout(resolve, 1500));
 
     const html = await page.content();

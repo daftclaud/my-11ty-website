@@ -41,7 +41,7 @@
   </head>
   <body>
     <a href="#main-content" class="skip-link">{{ 'common.skipToContent' | t(locale or 'en') }}</a>
-    <button class="controls-toggle-btn" aria-label="Toggle controls menu" aria-expanded="false" id="controlsToggle">⚙️</button>
+    <button class="controls-toggle-btn" aria-label="Toggle controls menu" aria-expanded="false" id="controlsToggle" hidden>⚙️</button>
     <div class="bottom-controls">
       <div class="language-switcher">
         {% if locale == 'es' %}
@@ -61,7 +61,7 @@
       {# removed translate-all-controls per request #}
     </div>
     <main id="main-content">
-      <h1>{{ 'home.heroTitle' | t(locale or 'en') }}</h1>
+      <h1>{% if title %}{{ title }}{% else %}{{ 'home.heroTitle' | t(locale or 'en') }}{% endif %}</h1>
       <nav aria-label="Main navigation">
         {% set baseUrl = '/es' if locale == 'es' else '' %}
         <a href="{{ baseUrl }}/" class="{{ 'active' if '/' ==  pageUrl or '/es/' == pageUrl }}">{{ 'nav.home' | t(locale or 'en') }}</a>
@@ -84,10 +84,8 @@
         
         if (toggleBtn && bottomControls) {
           toggleBtn.addEventListener('click', () => {
-            console.log('Button clicked!');
             toggleBtn.classList.toggle('expanded');
             toggleBtn.setAttribute('aria-expanded', toggleBtn.classList.contains('expanded'));
-            console.log('Expanded:', toggleBtn.classList.contains('expanded'));
           });
           
           // Close menu when a link is clicked

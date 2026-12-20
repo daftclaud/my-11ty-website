@@ -1,6 +1,7 @@
 ---
 layout: base.njk
 locale: es
+title: Sobre Mí
 permalink: /es/about/
 ---
 
@@ -112,47 +113,37 @@ permalink: /es/about/
 
   .rocket-league-stats {
     margin-top: 40px;
-    padding: 25px;
-    background: linear-gradient(135deg, #e6f3ff 0%, #cce7ff 100%);
-    border: 3px solid #0066cc;
-    border-radius: 15px;
-    color: #1a1a2e;
-    transition: background 0.3s ease, border-color 0.3s ease;
+    padding: 20px;
+    background-color: #f0f0f0;
+    border: 3px dashed #0000ff;
+    border-radius: 0;
   }
 
   [data-theme="dark"] .rocket-league-stats {
-    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-    border-color: #0f3460;
-    color: #e4e4e4;
+    background-color: #0f3460;
+    border-color: #00d4ff;
   }
 
   .rocket-league-stats h2 {
-    color: #0066cc;
+    color: #ff4500;
     text-align: center;
     margin-top: 0;
     margin-bottom: 20px;
-    font-size: 1.8em;
-    text-shadow: 0 0 10px rgba(0, 102, 204, 0.3);
-    transition: color 0.3s ease, text-shadow 0.3s ease;
+    text-shadow: 2px 2px #000000;
   }
 
   [data-theme="dark"] .rocket-league-stats h2 {
-    color: #00d9ff;
-    text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+    color: #ff6b35;
+    text-shadow: 1px 1px #0f3460;
   }
 
   .rl-hero-image {
-    margin: 20px 0 30px;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 3px solid #0066cc;
-    box-shadow: 0 8px 25px rgba(0, 102, 204, 0.3);
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    margin: 15px 0 20px;
+    border: 3px solid #0000ff;
   }
 
   [data-theme="dark"] .rl-hero-image {
-    border-color: #00d9ff;
-    box-shadow: 0 8px 25px rgba(0, 217, 255, 0.3);
+    border-color: #00d4ff;
   }
 
   .rl-hero-image img {
@@ -162,258 +153,222 @@ permalink: /es/about/
   }
 
   .rocket-league-stats h3 {
-    color: #0066cc;
-    margin-top: 25px;
-    margin-bottom: 15px;
-    font-size: 1.3em;
-    transition: color 0.3s ease;
+    color: #00a0a0;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-size: 1.2em;
   }
 
   [data-theme="dark"] .rocket-league-stats h3 {
-    color: #00d9ff;
+    color: #00d4ff;
   }
 
   .stats-header {
     text-align: center;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
   }
 
   .profile-link {
     display: inline-block;
-    padding: 10px 20px;
-    background-color: #0066cc;
-    color: #ffffff;
+    padding: 8px 16px;
+    background-color: #0000ff;
+    color: #ffffe0;
     text-decoration: none;
-    border-radius: 8px;
-    border: 2px solid #0066cc;
-    transition: all 0.3s;
     font-weight: bold;
+    border: 2px solid #000000;
+    transition: background-color 0.2s, color 0.2s;
   }
 
   .profile-link:hover {
-    background-color: #ffffff;
-    color: #0066cc;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(0, 102, 204, 0.4);
+    background-color: #ff00ff;
+    color: #000000;
+  }
+
+  [data-theme="dark"] .profile-link {
+    background-color: #00d4ff;
+    color: #1a1a2e;
+    border-color: #00d4ff;
+  }
+
+  [data-theme="dark"] .profile-link:hover {
+    background-color: #ff6b35;
+    color: #1a1a2e;
+    border-color: #ff6b35;
   }
 
   .stats-updated {
     text-align: center;
     color: #666666;
-    font-size: 0.9em;
+    font-size: 0.85em;
     margin-top: 6px;
+    font-style: italic;
   }
 
   [data-theme="dark"] .stats-updated {
-    color: #b0b0b0;
-  }
-
-  [data-theme="dark"] .profile-link {
-    background-color: #0f3460;
-    color: #00d9ff;
-    border-color: #00d9ff;
-  }
-
-  [data-theme="dark"] .profile-link:hover {
-    background-color: #00d9ff;
-    color: #1a1a2e;
-    box-shadow: 0 5px 15px rgba(0, 217, 255, 0.4);
+    color: #999;
   }
 
   .ranks-section {
-    margin-bottom: 25px;
+    margin-bottom: 20px;
   }
 
   .ranks-section h3 {
     text-align: center;
-    margin-bottom: 20px;
   }
 
   .rank-card-large {
-    background: linear-gradient(135deg, rgba(0, 150, 255, 0.15) 0%, rgba(230, 243, 255, 0.8) 100%);
-    border: 3px solid #3399ff;
-    border-radius: 15px;
-    padding: 35px;
+    background-color: #ffffff;
+    border: 3px solid #ff00ff;
+    padding: 20px;
     text-align: center;
-    max-width: 400px;
+    max-width: 360px;
     margin: 0 auto;
-    box-shadow: 0 10px 30px rgba(0, 102, 204, 0.2);
-    transition: transform 0.3s, box-shadow 0.3s, background 0.3s, border-color 0.3s;
   }
 
   [data-theme="dark"] .rank-card-large {
-    background: linear-gradient(135deg, rgba(77, 166, 255, 0.3) 0%, rgba(15, 52, 96, 0.6) 100%);
-    border-color: #4da6ff;
-    box-shadow: 0 10px 30px rgba(0, 217, 255, 0.2);
-  }
-
-  .rank-card-large:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 40px rgba(0, 102, 204, 0.4);
-  }
-
-  [data-theme="dark"] .rank-card-large:hover {
-    box-shadow: 0 15px 40px rgba(0, 217, 255, 0.4);
+    background-color: #1a1a2e;
+    border-color: #ff6b35;
   }
 
   .rank-tier {
-    font-size: 2.5em;
+    font-size: 2em;
     font-weight: bold;
-    margin: 15px 0;
-    color: #0066cc;
-    text-shadow: 0 0 15px rgba(0, 102, 204, 0.5);
-    transition: color 0.3s ease, text-shadow 0.3s ease;
+    margin: 10px 0;
+    color: #ff4500;
+    text-shadow: 2px 2px #000000;
   }
 
   [data-theme="dark"] .rank-tier {
-    color: #4da6ff;
-    text-shadow: 0 0 15px rgba(77, 166, 255, 0.8);
+    color: #ff6b35;
+    text-shadow: 1px 1px #0f3460;
   }
 
   .rank-rating {
-    font-size: 1.8em;
-    color: #0066cc;
+    font-size: 1.5em;
+    color: #0000ff;
     font-weight: bold;
-    margin: 15px 0;
-    transition: color 0.3s ease;
+    margin: 8px 0;
   }
 
   [data-theme="dark"] .rank-rating {
-    color: #00d9ff;
+    color: #00d4ff;
   }
 
   .rank-percentile {
-    font-size: 1.1em;
-    color: #cc8800;
+    font-size: 1em;
+    color: #ff00ff;
     font-weight: bold;
-    transition: color 0.3s ease;
   }
 
   [data-theme="dark"] .rank-percentile {
-    color: #ffd700;
+    color: #ff6b35;
   }
 
   .stats-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 15px;
-    margin-top: 15px;
-  }
-
-  .stat-item {
-    background: rgba(230, 243, 255, 0.6);
-    border: 2px solid #66a3d2;
-    border-radius: 10px;
-    padding: 15px;
-    text-align: center;
-    transition: transform 0.2s, background 0.3s, border-color 0.3s;
-  }
-
-  [data-theme="dark"] .stat-item {
-    background: rgba(15, 52, 96, 0.5);
-    border-color: #0f3460;
-  }
-
-  .stat-item:hover {
-    transform: scale(1.05);
-    border-color: #0066cc;
-  }
-
-  [data-theme="dark"] .stat-item:hover {
-    border-color: #00d9ff;
-  }
-
-  .stat-value {
-    font-size: 1.8em;
-    font-weight: bold;
-    color: #0066cc;
-    margin-bottom: 5px;
-    transition: color 0.3s ease;
-  }
-
-  [data-theme="dark"] .stat-value {
-    color: #00d9ff;
-  }
-
-  .stat-label {
-    font-size: 0.9em;
-    color: #555555;
-    margin-bottom: 5px;
-    transition: color 0.3s ease;
-  }
-
-  [data-theme="dark"] .stat-label {
-    color: #b0b0b0;
-  }
-
-  .stat-rank {
-    font-size: 0.85em;
-    color: #cc8800;
-    font-weight: bold;
-    transition: color 0.3s ease;
-  }
-
-  [data-theme="dark"] .stat-rank {
-    color: #ffd700;
-  }
-
-  .peak-card {
-    background: linear-gradient(135deg, rgba(255, 215, 0, 0.25) 0%, rgba(230, 243, 255, 0.6) 100%);
-    border: 3px solid #cc8800;
-    border-radius: 12px;
-    padding: 25px;
-    text-align: center;
-    margin-top: 15px;
-    max-width: 400px;
-    margin-left: auto;
-    margin-right: auto;
-    transition: background 0.3s ease, border-color 0.3s ease;
-  }
-
-  [data-theme="dark"] .peak-card {
-    background: linear-gradient(135deg, rgba(255, 215, 0, 0.15) 0%, rgba(15, 52, 96, 0.5) 100%);
-    border-color: #ffd700;
-  }
-
-  .peak-rank {
-    font-size: 2em;
-    font-weight: bold;
-    margin-bottom: 10px;
-    color: #cc8800;
-    text-shadow: 0 0 15px rgba(204, 136, 0, 0.4);
-    transition: color 0.3s ease, text-shadow 0.3s ease;
-  }
-
-  [data-theme="dark"] .peak-rank {
-    color: #ffd700;
-    text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
-  }
-
-  .peak-mmr {
-    font-size: 1.6em;
-    color: #0066cc;
-    font-weight: bold;
-    margin-bottom: 8px;
-    transition: color 0.3s ease;
-  }
-
-  [data-theme="dark"] .peak-mmr {
-    color: #00d9ff;
-  }
-
-  .peak-season {
-    font-size: 1em;
-    color: #666666;
-    transition: color 0.3s ease;
-  }
-
-  [data-theme="dark"] .peak-season {
-    color: #b0b0b0;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
   }
 
   @media (max-width: 768px) {
     .stats-grid {
       grid-template-columns: repeat(2, 1fr);
     }
+  }
+
+  .stat-item {
+    background-color: #ffffff;
+    border: 2px solid #0000ff;
+    padding: 12px;
+    text-align: center;
+  }
+
+  [data-theme="dark"] .stat-item {
+    background-color: #1a1a2e;
+    border-color: #00d4ff;
+  }
+
+  .stat-value {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #ff4500;
+    margin-bottom: 4px;
+    text-shadow: 1px 1px #000000;
+  }
+
+  [data-theme="dark"] .stat-value {
+    color: #ff6b35;
+    text-shadow: none;
+  }
+
+  .stat-label {
+    font-size: 0.85em;
+    color: #000000;
+    margin-bottom: 4px;
+  }
+
+  [data-theme="dark"] .stat-label {
+    color: #e0e0e0;
+  }
+
+  .stat-rank {
+    font-size: 0.8em;
+    color: #ff00ff;
+    font-weight: bold;
+  }
+
+  [data-theme="dark"] .stat-rank {
+    color: #ff6b35;
+  }
+
+  .peak-card {
+    background-color: #ffffff;
+    border: 3px solid #ff4500;
+    padding: 20px;
+    text-align: center;
+    margin-top: 10px;
+    max-width: 360px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  [data-theme="dark"] .peak-card {
+    background-color: #1a1a2e;
+    border-color: #ff6b35;
+  }
+
+  .peak-rank {
+    font-size: 1.8em;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #ff4500;
+    text-shadow: 2px 2px #000000;
+  }
+
+  [data-theme="dark"] .peak-rank {
+    color: #ff6b35;
+    text-shadow: none;
+  }
+
+  .peak-mmr {
+    font-size: 1.3em;
+    color: #0000ff;
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+
+  [data-theme="dark"] .peak-mmr {
+    color: #00d4ff;
+  }
+
+  .peak-season {
+    font-size: 0.95em;
+    color: #555555;
+    font-style: italic;
+  }
+
+  [data-theme="dark"] .peak-season {
+    color: #aaa;
   }
 </style>
