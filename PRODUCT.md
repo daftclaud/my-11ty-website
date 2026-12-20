@@ -20,7 +20,7 @@ A personal site with a deliberate early-web personality — the kind that had ch
 
 ## Operating Context
 
-Visited casually, mostly by the owner and occasionally by people who know Claudio. Bilingual (English and Spanish/Mexican Spanish). Hosted on GitHub Pages at daftclaud.github.io. Built with Eleventy (11ty) with Firebase for data, Puppeteer for stat fetching, and a Google Translate integration.
+Visited casually, mostly by the owner and occasionally by people who know Claudio. Bilingual (English and Spanish/Mexican Spanish). Hosted on Vercel at aboutclaudio.com. Built with Eleventy (11ty) with Firebase for data, Puppeteer for stat fetching, and a Google Translate integration.
 
 ## Capabilities and Constraints
 
