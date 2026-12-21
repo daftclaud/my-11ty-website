@@ -402,12 +402,22 @@ module.exports = function (eleventyConfig) {
       .slice(0, 1);
   });
 
+  eleventyConfig.addCollection("pensSorted", function(collectionApi) {
+    return collectionApi.getFilteredByTag("pen")
+      .sort((a, b) => {
+        const dateA = a.data.date ? new Date(a.data.date).getTime() : 0;
+        const dateB = b.data.date ? new Date(b.data.date).getTime() : 0;
+        if (dateA !== dateB) return dateB - dateA;
+        return (a.data.title || '').localeCompare(b.data.title || '');
+      });
+  });
+
   eleventyConfig.addCollection("recentPens", function(collectionApi) {
     return collectionApi.getFilteredByTag("pen")
       .sort((a, b) => {
         const dateA = a.data.date ? a.data.date.getTime() : 0;
         const dateB = b.data.date ? b.data.date.getTime() : 0;
-        return dateB - dateA; // descending order
+        return dateB - dateA;
       })
       .slice(0, 6);
   });

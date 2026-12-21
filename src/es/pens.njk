@@ -28,111 +28,111 @@ permalink: /es/pens/
     </div>
   </div>
 
-  <div class="pen-filters">
-    <div class="filters-container" id="filtersContainer">
-      <div class="filter-group">
-        <label for="brandFilter">Marca:</label>
-        <select id="brandFilter">
-          <option value="">Todas las marcas</option>
-        </select>
-      </div>
-      <div class="filter-group">
-        <label for="typeFilter">Tipo:</label>
-        <select id="typeFilter">
-          <option value="">Todos los tipos</option>
-        </select>
-      </div>
-      <div class="filter-results">
-        <span id="resultCount">Mostrando todas las plumas</span>
-      </div>
+  {% set typeOrder = ["Fountain", "Ballpoint", "Rollerball", "Gel"] %}
+  {% set typeLabels = { "Fountain": "Pluma Fuente", "Ballpoint": "Bolígrafo", "Rollerball": "Rollerball", "Gel": "Gel" } %}
+  {% set allPens = collections.pensSorted %}
+
+  <div class="pen-controls">
+    <div class="type-tabs" role="tablist" aria-label="Filtrar por tipo">
+      <button class="type-tab active" data-type="" role="tab" aria-selected="true">
+        Todas <span class="tab-count">{{ collections.pensSorted | length }}</span>
+      </button>
+      {% for type in typeOrder %}
+        {% set typeCount = 0 %}
+        {% for pen in collections.pensSorted %}
+          {% if pen.data.type == type %}{% set typeCount = typeCount + 1 %}{% endif %}
+        {% endfor %}
+        {% if typeCount > 0 %}
+          <button class="type-tab" data-type="{{ type }}" role="tab" aria-selected="false">
+            {{ typeLabels[type] or type }} <span class="tab-count">{{ typeCount }}</span>
+          </button>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="brand-filter">
+      <label for="brandFilter">Marca:</label>
+      <select id="brandFilter">
+        <option value="">Todas las marcas</option>
+      </select>
     </div>
   </div>
 
+  <div class="filter-results" aria-live="polite">
+    <span id="resultCount"></span>
+  </div>
+
   <section class="pen-list">
-      {% for post in collections.pen %}
+    {% for post in allPens %}
       <article class="pen-item" data-brand="{{ post.data.brand }}" data-type="{{ post.data.type }}">
-        <div class="pen-item-image">
-          <img src="{{ post.data.image }}" alt="{{ post.data.title }} miniatura" loading="lazy" decoding="async" />
-        </div>
-        <div class="pen-info">
-          <div class="pen-badges">
-            {% if post.data.brand %}
-              <span class="badge badge-brand">{{ post.data.brand }}</span>
-            {% endif %}
-            {% if post.data.type %}
-              <span class="badge badge-type">{{ post.data.type }}</span>
-            {% endif %}
+        <a href="/es/pens/{{ post.fileSlug }}/" class="pen-item-link">
+          <div class="pen-item-image">
+            <img src="{{ post.data.image }}" alt="{{ post.data.title }}" loading="lazy" decoding="async" />
           </div>
-          {% set penTranslation = post.fileSlug | getPenTranslation(locale) %}
-          <h2>
-            <a href="/es/pens/{{ post.fileSlug }}/">{{ penTranslation and penTranslation.title_es or post.data.title }}</a>
-          </h2>
-        </div>
+          <div class="pen-info">
+            <div class="pen-badges">
+              {% if post.data.brand %}<span class="badge badge-brand">{{ post.data.brand }}</span>{% endif %}
+              {% if post.data.type %}<span class="badge badge-type">{{ typeLabels[post.data.type] or post.data.type }}</span>{% endif %}
+            </div>
+            {% set penTranslation = post.fileSlug | getPenTranslation(locale) %}
+            <h2>{{ (penTranslation and penTranslation.title_es or post.data.title) | penShortTitle }}</h2>
+          </div>
+        </a>
       </article>
-      {% endfor %}
+    {% endfor %}
   </section>
 </div>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   const brandFilter = document.getElementById('brandFilter');
-  const typeFilter = document.getElementById('typeFilter');
-  const resultCountSpan = document.getElementById('resultCount');
-  const penItems = document.querySelectorAll('.pen-item');
+  const resultCountEl = document.getElementById('resultCount');
+  const penItems = Array.from(document.querySelectorAll('.pen-item'));
+  const typeTabs = document.querySelectorAll('.type-tab');
 
-  // Collect unique brands and types from pen items
+  let activeType = '';
+  let activeBrand = '';
+
   const brandsSet = new Set();
-  const typesSet = new Set();
-  penItems.forEach(item => {
-    if (item.dataset.brand) brandsSet.add(item.dataset.brand);
-    if (item.dataset.type) typesSet.add(item.dataset.type);
+  penItems.forEach(item => { if (item.dataset.brand) brandsSet.add(item.dataset.brand); });
+  Array.from(brandsSet).sort().forEach(brand => {
+    const opt = document.createElement('option');
+    opt.value = brand;
+    opt.textContent = brand;
+    brandFilter.appendChild(opt);
   });
 
-  // Populate brand dropdown
-  const sortedBrands = Array.from(brandsSet).sort();
-  sortedBrands.forEach(brand => {
-    const option = document.createElement('option');
-    option.value = brand;
-    option.textContent = brand;
-    brandFilter.appendChild(option);
-  });
-
-  // Populate type dropdown
-  const sortedTypes = Array.from(typesSet).sort();
-  sortedTypes.forEach(type => {
-    const option = document.createElement('option');
-    option.value = type;
-    option.textContent = type;
-    typeFilter.appendChild(option);
-  });
-
-  function filterPens() {
-    const brand = brandFilter.value;
-    const type = typeFilter.value;
-    let visibleCount = 0;
-    
+  function applyFilters() {
+    let visible = 0;
     penItems.forEach(item => {
-      const matchesBrand = !brand || item.dataset.brand === brand;
-      const matchesType = !type || item.dataset.type === type;
-      const shouldShow = matchesBrand && matchesType;
-      item.style.display = shouldShow ? '' : 'none';
-      if (shouldShow) visibleCount++;
+      const matchType = !activeType || item.dataset.type === activeType;
+      const matchBrand = !activeBrand || item.dataset.brand === activeBrand;
+      const show = matchType && matchBrand;
+      item.style.display = show ? '' : 'none';
+      if (show) visible++;
     });
-
-    // Update result count
     const total = penItems.length;
-    if (visibleCount === total) {
-      resultCountSpan.textContent = `Mostrando todas las ${total} plumas`;
-    } else {
-      resultCountSpan.textContent = `Mostrando ${visibleCount} de ${total} plumas`;
-    }
+    resultCountEl.textContent = visible === total
+      ? `Mostrando todas las ${total} plumas`
+      : `Mostrando ${visible} de ${total} plumas`;
   }
 
-  brandFilter.addEventListener('change', filterPens);
-  typeFilter.addEventListener('change', filterPens);
-  
-  // Initial count
-  filterPens();
+  typeTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      typeTabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      activeType = tab.dataset.type;
+      applyFilters();
+    });
+  });
+
+  brandFilter.addEventListener('change', () => {
+    activeBrand = brandFilter.value;
+    applyFilters();
+  });
+
+  applyFilters();
 });
 </script>
 
@@ -161,146 +161,172 @@ document.addEventListener('DOMContentLoaded', function() {
       align-items: flex-start;
       gap: 2em;
     }
-
     .pen-hero-img {
       flex: 0 0 38%;
       max-width: 38%;
     }
-
-    .pen-text {
-      flex: 1;
-    }
+    .pen-text { flex: 1; }
   }
 
   .pen-text p {
     margin-bottom: 1.2em;
     line-height: 1.6;
   }
+  .pen-text p:last-child { margin-bottom: 0; }
 
-  .pen-text p:last-child {
-    margin-bottom: 0;
-  }
-
-  /* Filters */
-  .pen-filters {
-    background-color: #f0f0f0;
-    border: 3px dashed var(--clr-border-dashed);
-    margin-bottom: 1.5em;
-    padding: 0;
-  }
-
-  [data-theme="dark"] .pen-filters {
-    background-color: #0f3460;
-    border-color: var(--clr-border-dashed);
-  }
-
-  .filters-container {
+  /* Controls row */
+  .pen-controls {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 1em;
-    align-items: center;
+    margin-bottom: 0.5em;
     padding: 0.75em 1em;
+    background-color: #f0f0f0;
+    border: 3px dashed var(--clr-border-dashed);
   }
 
-  .filter-group {
+  [data-theme="dark"] .pen-controls {
+    background-color: #0f3460;
+  }
+
+  /* Type tabs */
+  .type-tabs {
     display: flex;
-    align-items: center;
-    gap: 0.5em;
+    flex-wrap: wrap;
+    gap: 0.4em;
+    flex: 1;
   }
 
-  .filter-group label {
-    font-weight: bold;
-    color: var(--clr-text);
-    margin: 0;
-  }
-
-  .filter-group select {
-    padding: 0.4em 0.6em;
+  .type-tab {
+    padding: 0.3em 0.75em;
     border: 2px solid var(--clr-border);
     background: var(--clr-main-bg);
     color: var(--clr-text);
-    cursor: pointer;
-    font-size: 0.95em;
     font-family: var(--ff-body);
-    min-height: 44px;
+    font-size: 0.85em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    white-space: nowrap;
   }
 
-  .filter-group select:focus {
+  .type-tab:hover {
+    border-color: var(--clr-border-dashed);
+    color: var(--clr-heading);
+  }
+
+  .type-tab.active {
+    background: var(--clr-nav-bg);
+    color: var(--clr-nav-text);
+    border-color: var(--clr-border);
+  }
+
+  .type-tab:focus-visible {
     outline: 2px solid var(--clr-border-dashed);
     outline-offset: 2px;
   }
 
-  .filter-results {
-    margin-left: auto;
-    color: var(--clr-text);
+  .tab-count {
+    font-size: 0.8em;
+    opacity: 0.75;
+    margin-left: 0.2em;
+  }
+
+  /* Brand filter */
+  .brand-filter {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    white-space: nowrap;
+  }
+
+  .brand-filter label {
+    font-weight: bold;
     font-size: 0.9em;
-    font-style: italic;
+    color: var(--clr-text);
+  }
+
+  .brand-filter select {
+    padding: 0.35em 0.6em;
+    border: 2px solid var(--clr-border);
+    background: var(--clr-main-bg);
+    color: var(--clr-text);
+    font-family: var(--ff-body);
+    font-size: 0.85em;
+    cursor: pointer;
+    min-height: 36px;
+  }
+
+  .brand-filter select:focus {
+    outline: 2px solid var(--clr-border-dashed);
+    outline-offset: 2px;
   }
 
   @media (max-width: 600px) {
-    .filters-container {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0.75em;
-    }
-
-    .filter-group {
+    .pen-controls {
       flex-direction: column;
       align-items: stretch;
     }
-
-    .filter-group label {
-      margin-bottom: 0.25em;
+    .brand-filter {
+      flex-direction: column;
+      align-items: stretch;
     }
-
-    .filter-group select {
+    .brand-filter select {
       width: 100%;
-    }
-
-    .filter-results {
-      margin-left: 0;
-      text-align: center;
-      padding-top: 0.5em;
-      border-top: 1px dashed var(--clr-border-dashed);
     }
   }
 
-  /* Pen Grid Layout */
+  /* Result count */
+  .filter-results {
+    font-size: 0.85em;
+    font-style: italic;
+    color: var(--clr-text);
+    margin-bottom: 1em;
+    min-height: 1.2em;
+  }
+
+  /* Pen Grid */
   .pen-list {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.5em;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25em;
     margin-bottom: 2em;
   }
 
-  @media (min-width: 480px) {
-    .pen-list {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (min-width: 900px) {
+  @media (min-width: 700px) {
     .pen-list {
       grid-template-columns: repeat(3, 1fr);
     }
   }
 
-  /* Pen Item Cards */
+  /* Pen Cards */
   .pen-item {
-    background: var(--clr-main-bg);
     border: 2px solid var(--clr-border);
-    display: flex;
-    flex-direction: column;
-    transition: border-color 0.15s ease;
+    background: var(--clr-main-bg);
+    transition: border-color 0.15s;
   }
 
   .pen-item:hover {
     border-color: var(--clr-border-dashed);
   }
 
+  .pen-item-link {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    height: 100%;
+  }
+
+  .pen-item-link:focus-visible {
+    outline: 2px solid var(--clr-border-dashed);
+    outline-offset: 2px;
+  }
+
   .pen-item-image {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1;
     background: #f5f5f5;
     overflow: hidden;
   }
@@ -314,58 +340,47 @@ document.addEventListener('DOMContentLoaded', function() {
     height: 100%;
     object-fit: cover;
     display: block;
+    transition: transform 0.2s ease;
+  }
+
+  .pen-item:hover .pen-item-image img {
+    transform: scale(1.03);
   }
 
   .pen-info {
-    padding: 0.75em 1em;
-    flex: 1;
+    padding: 0.6em 0.75em;
+    border-top: 2px solid var(--clr-border);
     display: flex;
     flex-direction: column;
-    gap: 0.4em;
-    border-top: 2px solid var(--clr-border);
+    gap: 0.35em;
   }
 
   .pen-badges {
     display: flex;
-    gap: 0.4em;
+    gap: 0.35em;
     flex-wrap: wrap;
   }
 
   .badge {
     display: inline-block;
-    padding: 0.2em 0.55em;
-    font-size: 0.75em;
+    padding: 0.15em 0.45em;
+    font-size: 0.7em;
     font-weight: bold;
     white-space: nowrap;
     border: 1px solid currentColor;
   }
 
-  .badge-brand {
-    color: var(--clr-heading);
-  }
-
-  .badge-type {
-    color: var(--clr-nav-text);
-    border-color: var(--clr-border);
-  }
+  .badge-brand { color: var(--clr-heading); }
+  .badge-type { color: var(--clr-nav-text); border-color: var(--clr-border); }
 
   .pen-item h2 {
-    font-size: 0.95em;
+    font-size: 0.85em;
     margin: 0;
     line-height: 1.3;
-  }
-
-  .pen-item h2 a {
     color: var(--clr-link);
-    text-decoration: none;
   }
 
-  .pen-item h2 a:hover {
+  .pen-item:hover h2 {
     text-decoration: underline;
-  }
-
-  .pen-item h2 a:focus-visible {
-    outline: 2px solid var(--clr-border-dashed);
-    outline-offset: 2px;
   }
 </style>

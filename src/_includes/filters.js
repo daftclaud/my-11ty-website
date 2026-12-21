@@ -12,6 +12,13 @@ module.exports = function(eleventyConfig) {
     return str.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   });
 
+  // Strip subtitle noise from pen titles — everything from the colon onward
+  eleventyConfig.addFilter("penShortTitle", function(title) {
+    if (!title) return '';
+    const colonIdx = title.indexOf(':');
+    return colonIdx > -1 ? title.slice(0, colonIdx).trim() : title;
+  });
+
   // Render inline markdown content (used for translated pen bodies)
   eleventyConfig.addFilter("md", function(content) {
     if (!content) return '';

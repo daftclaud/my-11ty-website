@@ -14,7 +14,7 @@ image: "/assets/pens/platinum-3776.webp"
 caption: "The Platinum 3776 Century Pen"
 brand: "Platinum"
 model: "3776 Century"
-type: "Fountain Pen"
+type: "Fountain"
 
 ## Design and Build
 
