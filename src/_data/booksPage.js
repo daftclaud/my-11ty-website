@@ -102,6 +102,7 @@ const curatedBooksByYear = [
       { title: 'Lonesome Dove', author: 'Larry McMurtry' },
       { title: 'The Midnight Library', author: 'Matt Haig' },
       { title: 'Children of Strife', author: 'Adrian Tchaikovsky' },
+      { title: 'Days at the Morisaki Bookshop', author: 'Satoshi Yagisawa' },
     ],
   },
   {
@@ -205,8 +206,12 @@ const curatedBooksByYear = [
 
 const currentlyReading = [
   {
-    title: 'Days at the Morisaki Bookshop',
-    author: 'Satoshi Yagisawa',
+    title: 'Hasta que empieza a brillar',
+    author: 'Andrés Neuman',
+  },
+  {
+    title: 'Co-Intelligence: Living and Working with AI',
+    author: 'Ethan Mollick',
   },
 ];
 

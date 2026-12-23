@@ -848,5 +848,23 @@
     "provider": "openlibrary",
     "status": "ok",
     "checkedAt": "2026-11-17T00:00:00.000Z"
+  },
+  "Hasta que empieza a brillar - Andrés Neuman": {
+    "title": "Hasta que empieza a brillar",
+    "author": "Andrés Neuman",
+    "coverPath": "/assets/book-covers/hasta-que-empieza-a-brillar-andres-neuman.jpg",
+    "infoUrl": "https://openlibrary.org/works/OL43686671W",
+    "provider": "openlibrary",
+    "status": "ok",
+    "checkedAt": "2026-12-23T00:00:00.000Z"
+  },
+  "Co-Intelligence: Living and Working with AI - Ethan Mollick": {
+    "title": "Co-Intelligence: Living and Working with AI",
+    "author": "Ethan Mollick",
+    "coverPath": "/assets/book-covers/co-intelligence-ethan-mollick.jpg",
+    "infoUrl": "https://www.penguinrandomhouse.com/books/741805/co-intelligence-by-ethan-mollick",
+    "provider": "manual",
+    "status": "ok",
+    "checkedAt": "2026-12-23T00:00:00.000Z"
   }
 }

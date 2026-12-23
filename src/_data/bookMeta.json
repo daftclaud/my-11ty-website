@@ -562,5 +562,17 @@
     "publishedYear": 2010,
     "blurbEn": "Heartbroken and adrift, twenty-five-year-old Takako moves into the tiny upstairs room of her uncle's crumbling secondhand bookshop in Tokyo's Jimbocho district, where the quiet rhythms of books and unexpected connections slowly bring her back to life.",
     "blurbEs": "Con el corazón roto y sin rumbo, Takako se muda al pequeño cuarto del piso de arriba de la vieja librería de segunda mano de su tío en el barrio tokiota de Jimbocho, donde el ritmo tranquilo de los libros y conexiones inesperadas la devuelven poco a poco a la vida."
+  },
+  "Hasta que empieza a brillar - Andrés Neuman": {
+    "genres": ["Literary Fiction", "Biographical Fiction"],
+    "publishedYear": 2025,
+    "blurbEn": "A novel about María Moliner and the enormous dictionary she wrote almost alone, spending years gathering words in a quiet act of resistance.",
+    "blurbEs": "Una novela sobre María Moliner y el enorme diccionario que escribió casi en soledad, dedicando años a reunir palabras en un acto silencioso de resistencia."
+  },
+  "Co-Intelligence: Living and Working with AI - Ethan Mollick": {
+    "genres": ["Non-Fiction", "Technology", "Business"],
+    "publishedYear": 2024,
+    "blurbEn": "Ethan Mollick explains how to work and live alongside artificial intelligence, treating AI as a collaborator rather than a machine, with practical habits for thinking and creating with it.",
+    "blurbEs": "Ethan Mollick explica cómo trabajar y vivir junto a la inteligencia artificial, tratándola como una colaboradora más que como una máquina, con hábitos prácticos para pensar y crear con ella."
   }
 }
