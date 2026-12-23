@@ -1,6 +1,6 @@
 {
-  "total_entries": 3351,
-  "unique_sources": 139,
+  "total_entries": 3352,
+  "unique_sources": 140,
   "categories": {
     "Personal": {
       "total": 1996,
@@ -41,7 +41,7 @@
       }
     },
     "Books/Novels": {
-      "total": 1095,
+      "total": 1096,
       "sources": {
         "Children of Memory - Novel by Adrian Tchaikovsky": 131,
         "Nexus - Yuval Noah Harari": 86,
@@ -86,7 +86,8 @@
         "Tomorrow, and Tomorrow, and Tomorrow - Novel by Gabrielle Zevin": 14,
         "Lonesome Dove - Novel by Larry McMurtry": 14,
         "The Midnight Library Novel by Matt Haig": 11,
-        "Children of Strife  Book by Adrian Tchaikovsky": 22
+        "Children of Strife  Book by Adrian Tchaikovsky": 22,
+        "Hasta que empieza a brillar - Andrés Neuman": 1
       }
     },
     "Short Stories": {
