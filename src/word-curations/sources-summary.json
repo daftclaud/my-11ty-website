@@ -1,6 +1,6 @@
 {
-  "total_entries": 3352,
-  "unique_sources": 140,
+  "total_entries": 3353,
+  "unique_sources": 141,
   "categories": {
     "Personal": {
       "total": 1996,
@@ -25,7 +25,7 @@
       }
     },
     "Non-fiction Books": {
-      "total": 92,
+      "total": 93,
       "sources": {
         "Ruido - Daniel Kahneman, Oliver Siboney, Cass R. Sunstein": 27,
         "The Phoenix Project - Gene Kim": 14,
@@ -37,7 +37,8 @@
         "La Vaca Sagrada - Tarun Chopra": 1,
         "Freakonomics - Book by Stephen J. Dubner and Steven Levitt": 13,
         "The Undoing Project - Book by Michael Lewis": 21,
-        "Hasta que empieza a brillar - Andrés Neuman": 1
+        "Hasta que empieza a brillar - Andrés Neuman": 1,
+        "Co-Intelligence - Ethan Mollick": 1
       }
     },
     "Books/Novels": {
