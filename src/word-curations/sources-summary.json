@@ -1,5 +1,5 @@
 {
-  "total_entries": 3353,
+  "total_entries": 3354,
   "unique_sources": 141,
   "categories": {
     "Personal": {
@@ -42,7 +42,7 @@
       }
     },
     "Books/Novels": {
-      "total": 1096,
+      "total": 1097,
       "sources": {
         "Children of Memory - Novel by Adrian Tchaikovsky": 131,
         "Nexus - Yuval Noah Harari": 86,
@@ -88,7 +88,7 @@
         "Lonesome Dove - Novel by Larry McMurtry": 14,
         "The Midnight Library Novel by Matt Haig": 11,
         "Children of Strife  Book by Adrian Tchaikovsky": 22,
-        "Hasta que empieza a brillar - Andrés Neuman": 1
+        "Hasta que empieza a brillar - Andrés Neuman": 2
       }
     },
     "Short Stories": {
