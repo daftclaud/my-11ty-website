@@ -1,20 +1,20 @@
 {
   "rankedDuel": {
     "rank": "Diamond I",
-    "rating": 827,
-    "division": "",
-    "percentile": "Top 9.0%"
+    "rating": 831,
+    "division": "Division II",
+    "percentile": "Top 13.0%"
   },
   "peakRating": {
     "rank": "Diamond II",
     "rating": 972,
-    "season": "Season 33"
+    "season": "Season 19"
   },
   "lifetime": {
-    "wins": 6824,
-    "goals": 53846,
-    "shots": 85474,
-    "saves": 40164,
+    "wins": 6862,
+    "goals": 54181,
+    "shots": 86012,
+    "saves": 40405,
     "goalShotRatio": 63,
     "winsRank": "Top 6.0%",
     "goalsRank": "Top 0.2%",
@@ -22,5 +22,5 @@
     "savesRank": "Top 0.3%",
     "goalShotRatioRank": ""
   },
-  "lastUpdated": "2026-11-16T22:04:33.992Z"
+  "lastUpdated": "2026-12-26T19:23:43.000Z"
 }
