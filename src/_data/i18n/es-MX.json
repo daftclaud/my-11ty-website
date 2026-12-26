@@ -81,6 +81,7 @@
   "common": {
     "skipToContent": "Saltar al contenido principal",
     "toggleDarkMode": "Cambiar modo oscuro",
+    "settings": "Abrir ajustes",
     "readMore": "Leer Más",
     "viewAll": "Ver Todo",
     "loading": "Cargando...",
