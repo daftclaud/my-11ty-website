@@ -6,8 +6,10 @@ permalink: /es/
 
 <div class="content">
   <img
-    src="https://media1.tenor.com/m/qRC04kNvXAIAAAAC/smiley-clouds.gif"
-    alt="Smiley"
+    src="/assets/smiley-clouds.webp"
+    alt="Nube sonriente animada"
+    width="320"
+    height="320"
     loading="lazy"
     decoding="async"
   />
@@ -23,10 +25,13 @@ permalink: /es/
     {{ 'home.takeLook' | t(locale) }} <a href="/es/pens">{{ 'home.pensPage' | t(locale) }}</a> {{ 'home.pensText' | t(locale) }}
   </p>
   <br />
-  {% set currentBook = booksPage.currentlyReading[0] %}
-  {% if currentBook %}
+  {% set currentBooks = booksPage.currentlyReading %}
+  {% if currentBooks and currentBooks.length > 0 %}
     <p>
-      Actualmente estoy leyendo <a href="/es/books">{{ currentBook.title }}</a> de {{ currentBook.author }}.
+      Actualmente estoy leyendo
+      {% for book in currentBooks %}
+        <a href="/es/books">{{ book.title }}</a> de {{ book.author }}{% if not loop.last %}{% if loop.length > 2 %}, {% else %} y {% endif %}{% endif %}
+      {%- endfor %}.
     </p>
   {% endif %}
 </div>
@@ -39,7 +44,7 @@ permalink: /es/
     {% if collections.recentWordCurations.length > 0 %}
       {% set curation = collections.recentWordCurations[0] %}
       {% set curationDate = curation.data.date.toISOString().slice(0, 10) %}
-      <a href="/es/word-curations/?date={{ curationDate }}" class="latest-curation-link">
+      <a href="/es/word-curations/?date={{ curationDate }}" class="latest-curation-link" aria-label="Ver curación de palabras {{ curationDate }}">
         <div class="latest-curation">
           <div class="curation-date">{{ curation.data.date | formatDate('es-MX') }}</div>
           <ul class="words-list">
@@ -50,6 +55,7 @@ permalink: /es/
               </li>
             {% endfor %}
           </ul>
+          <span class="curation-cta" aria-hidden="true">Ver curación →</span>
         </div>
       </a>
     {% else %}
@@ -65,7 +71,7 @@ permalink: /es/
           {% set penSlug = pen.fileSlug %}
           {% set penTranslation = penSlug | getPenTranslation(locale) %}
           <a href="/es{{ pen.url }}" class="pen-card">
-            <img src="{{ pen.data.image }}" alt="{{ penTranslation.title_es if penTranslation else pen.data.title }}" class="pen-thumbnail" loading="lazy" decoding="async">
+            <img src="{{ pen.data.image }}" alt="" class="pen-thumbnail" loading="lazy" decoding="async">
             <div class="pen-info">
               <div class="pen-brand">{{ pen.data.brand }}</div>
               <div class="pen-model">{{ pen.data.title | replace(pen.data.brand, "") | replace(":", "") | trim }}</div>
@@ -149,7 +155,7 @@ permalink: /es/
   }
 
   .activity-section h3 {
-    color: #00a0a0;
+    color: #006b6b;
     margin-bottom: 15px;
     font-size: 1.2em;
   }
@@ -208,7 +214,7 @@ permalink: /es/
   }
 
   .latest-curation-link:hover .curation-date {
-    color: #0080ff;
+    color: #004f99;
   }
   
   [data-theme="dark"] .curation-date {
@@ -239,7 +245,7 @@ permalink: /es/
   }
 
   .words-list strong {
-    color: #ff00ff;
+    color: #a000a0;
     font-size: 1.05em;
   }
   
@@ -250,9 +256,29 @@ permalink: /es/
   .word-source {
     display: block;
     font-size: 0.85em;
-    color: #888;
+    color: #555;
     margin-top: 5px;
     font-style: italic;
+  }
+
+  .curation-cta {
+    display: inline-block;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #0066cc;
+  }
+
+  .latest-curation-link:hover .curation-cta {
+    color: #004f99;
+    text-decoration: underline;
+  }
+
+  [data-theme="dark"] .curation-cta {
+    color: #00d4ff;
+  }
+
+  [data-theme="dark"] .latest-curation-link:hover .curation-cta {
+    color: #66ffff;
   }
   
   [data-theme="dark"] .word-source {
@@ -344,6 +370,10 @@ permalink: /es/
     font-size: 0.8em;
     color: #666;
     line-height: 1.2;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
   
   [data-theme="dark"] .pen-model {

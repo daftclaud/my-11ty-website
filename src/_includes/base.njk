@@ -42,26 +42,26 @@
   <body>
     <a href="#main-content" class="skip-link">{{ 'common.skipToContent' | t(locale or 'en') }}</a>
     <button class="controls-toggle-btn" aria-label="Toggle controls menu" aria-expanded="false" id="controlsToggle" hidden>⚙️</button>
-    <div class="bottom-controls">
-      <div class="language-switcher">
-        {% if locale == 'es' %}
-          <a href="{{ page.url | replace('/es/', '/') | replace('/es', '') }}" hreflang="en" class="lang-link"><span class="flag-icon flag-us"></span> EN</a>
-          <span class="lang-separator">|</span>
-          <span class="lang-link active" aria-current="page"><span class="flag-icon flag-mx"></span> ES</span>
-        {% else %}
-          <span class="lang-link active" aria-current="page"><span class="flag-icon flag-us"></span> EN</span>
-          <span class="lang-separator">|</span>
-          <a href="/es{{ page.url }}" hreflang="es-MX" class="lang-link"><span class="flag-icon flag-mx"></span> ES</a>
-        {% endif %}
-      </div>
-      <button id="theme-toggle" class="theme-toggle" aria-label="{{ 'common.toggleDarkMode' | t(locale or 'en') }}">
-        <span class="theme-icon theme-icon-sun">☀️</span>
-        <span class="theme-icon theme-icon-moon">🌙</span>
-      </button>
-      {# removed translate-all-controls per request #}
-    </div>
     <main id="main-content">
       <h1>{% if title %}{{ title }}{% else %}{{ 'home.heroTitle' | t(locale or 'en') }}{% endif %}</h1>
+      <div class="bottom-controls">
+        <div class="language-switcher">
+          {% if locale == 'es' %}
+            <a href="{{ page.url | replace('/es/', '/') | replace('/es', '') }}" hreflang="en" class="lang-link"><span class="flag-icon flag-us"></span> EN</a>
+            <span class="lang-separator">|</span>
+            <span class="lang-link active" aria-current="page"><span class="flag-icon flag-mx"></span> ES</span>
+          {% else %}
+            <span class="lang-link active" aria-current="page"><span class="flag-icon flag-us"></span> EN</span>
+            <span class="lang-separator">|</span>
+            <a href="/es{{ page.url }}" hreflang="es-MX" class="lang-link"><span class="flag-icon flag-mx"></span> ES</a>
+          {% endif %}
+        </div>
+        <button id="theme-toggle" class="theme-toggle" aria-label="{{ 'common.toggleDarkMode' | t(locale or 'en') }}">
+          <span class="theme-icon theme-icon-sun">☀️</span>
+          <span class="theme-icon theme-icon-moon">🌙</span>
+        </button>
+        {# removed translate-all-controls per request #}
+      </div>
       <nav aria-label="Main navigation">
         {% set baseUrl = '/es' if locale == 'es' else '' %}
         <a href="{{ baseUrl }}/" class="{{ 'active' if '/' ==  pageUrl or '/es/' == pageUrl }}">{{ 'nav.home' | t(locale or 'en') }}</a>
@@ -212,6 +212,11 @@
     padding: 4px 8px;
     border-radius: 4px;
     transition: background-color 0.2s ease, color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
   }
 
   .lang-link:hover:not(.active) {
@@ -220,7 +225,7 @@
 
   .lang-link.active {
     background-color: var(--clr-accent, #ff6b6b);
-    color: white;
+    color: #1a1a1a;
   }
 
   .lang-separator {
