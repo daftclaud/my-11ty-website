@@ -45,28 +45,30 @@ const categoryKeywords = {
     'Evolution', 'Instinct', 'Anarchy', 'Nexus', 'Ruido', 'Singularity', 'Reviewed', 'Project',
     'The Phoenix Project - Gene Kim', 'Balanced Scorecard Evolution',
     'The Real Daft Punk', 'This is Lean', 'Designing the Future', 'Libro sobre Responsabilidad Social Empresarial',
-    'Jeremy Kun'
+    'Jeremy Kun',
+    'Irene Vallejo', 'Agustina Bazterrica', 'Andrés Neuman', 'Ethan Mollick'
   ],
   'Movies/TV/Anime': [
     'TV', 'Anime', 'Movie', 'Podcast', 'Love is Blind', 'Last Week Tonight', 'Netflix',
     'A Few Good Men', 'Exhuma', 'PRI - Crónica del Fin', 'Frieren', 'Debo, puedo y quiero', 'David Attenborough',
-    'Finding Harry',
+    'Finding Harry', 'Catedrales', 'Matilda Musical',
     // Trust Me is a Netflix drama series
     'Trust Me'
   ],
   'News/Press': ['Periódico', 'NYT', 'New York Times', 'Milenio', 'El Horizonte', 'Magazine', 'El noticiero'],
   'Web/Social/Apps': [
     'TikTok', 'Wordle', 'Reddit', 'Slack', 'Wiki', 'Instagram', 'YouTube', 'ChatGPT', 'AltavozMX',
-    'Video Deep Learning con Pepe Cantoral PhD.', 'Definition of imbue', 'Facebook'
+    'Video Deep Learning con Pepe Cantoral PhD.', 'Definition of imbue', 'Facebook',
+    'ArcanoIX', 'Definición de andurrial', 'Gemini'
   ],
   'Podcasts': ['Podcast'],
   'Music': ['Song', 'Juan Gabriel'],
   'Personal': [
     'My old website', 'WordFeed', 'Yo', 'Honey', 'Mi papá', 'Paty Alvarez', 'Alan Zorrilla', 'Thomas Ojeda',
     'Adrian Marcelo', 'Elon Musk', 'Work', 'Coty - Globant', 'Alejandro - Guia en Cusco', 'Domenica',
-    'Carlos Rodriguez', 'Carlos Rodríguez', 'Beatriz Janet'
+    'Carlos Rodriguez', 'Carlos Rodríguez', 'Beatriz Janet', 'Convo con Paris y LJ', 'Sho'
   ],
-  'Events/Sports': ['soccer game', 'Rayados', 'Mazatlán', 'NBA', 'Baseball', 'Fox NFL', 'Liga MX', 'Amistoso Internacional', 'Congreso de Oftalmología'],
+  'Events/Sports': ['soccer game', 'Rayados', 'Mazatlán', 'NBA', 'Baseball', 'Fox NFL', 'Liga MX', 'Amistoso Internacional', 'Congreso de Oftalmología', 'Champions League'],
   'Academic/Work': ['Masters class', 'homework', 'Paper', 'Tarea de maestría'],
   'Museums/Places': ['Museo', 'Vinicola', 'House of Guinness']
 };
