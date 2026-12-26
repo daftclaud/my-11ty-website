@@ -61,6 +61,7 @@ permalink: /
     {% else %}
       <p>{{ 'home.noRecentCurations' | t(locale) }}</p>
     {% endif %}
+    <p class="view-all"><a href="/word-curations">{{ 'common.viewAll' | t(locale) }} →</a></p>
   </div>
 
   <div class="activity-section pens-section">
@@ -80,6 +81,7 @@ permalink: /
     {% else %}
       <p>{{ 'home.noRecentCurations' | t(locale) }}</p>
     {% endif %}
+    <p class="view-all"><a href="/pens">{{ 'common.viewAll' | t(locale) }} →</a></p>
   </div>
 </section>
 
@@ -87,6 +89,15 @@ permalink: /
   .content img {
     max-width: 100%;
     margin-bottom: 20px;
+  }
+
+  .content p {
+    text-wrap: pretty;
+  }
+
+  .view-all {
+    margin-top: 12px;
+    text-align: right;
   }
   
   @media (min-width: 600px) {

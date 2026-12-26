@@ -32,6 +32,11 @@ eleventyComputed:
     font-size: 2.25rem;
   }
 
+  header h1 {
+    color: var(--clr-nav-text);
+    text-shadow: none;
+  }
+
   main {
     max-width: 900px;
     margin: 20px auto;
@@ -44,6 +49,14 @@ eleventyComputed:
 
   article {
     padding: 10px 0;
+  }
+
+  @media (max-width: 400px) {
+    main {
+      margin: 10px auto;
+      padding: 10px;
+      border-width: 2px;
+    }
   }
 
   h2 {

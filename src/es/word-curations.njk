@@ -37,7 +37,7 @@ permalink: /es/word-curations/
 
   .quote-author {
     text-align: left;
-    color: #ff00ff;
+    color: #a000a0;
     font-size: 0.95em;
     font-weight: bold;
     font-style: normal;
@@ -58,10 +58,7 @@ permalink: /es/word-curations/
   .view-toggle-container {
     margin: 40px 0 30px 0;
     text-align: center;
-    /* Sticky on mobile */
-    position: sticky;
-    top: 60px;
-    z-index: 50;
+    position: static;
     padding: 8px 0;
     background: var(--clr-main-bg);
     border-bottom: 2px solid var(--clr-border);
@@ -96,12 +93,23 @@ permalink: /es/word-curations/
     font-family: var(--ff-body);
     font-weight: bold;
     font-size: 1em;
-    color: #ff00ff;
+    min-height: 44px;
+    color: #a000a0;
     transition: all 0.2s;
   }
 
   .view-toggle-btn:last-child {
     border-right: none;
+  }
+
+  @media (max-width: 400px) {
+    .view-toggle {
+      max-width: 100%;
+    }
+    .view-toggle-btn {
+      padding: 8px 8px;
+      font-size: 0.8em;
+    }
   }
 
   .view-toggle-btn:hover {
@@ -110,7 +118,7 @@ permalink: /es/word-curations/
 
   .view-toggle-btn.active {
     background: #ff00ff;
-    color: #fff;
+    color: #1a1a1a;
   }
 
   .content-view {
@@ -160,7 +168,8 @@ permalink: /es/word-curations/
     cursor: pointer;
     font-family: var(--ff-body);
     font-weight: bold;
-    color: #ff00ff;
+    min-height: 44px;
+    color: #a000a0;
     transition: all 0.2s;
   }
 
@@ -171,7 +180,7 @@ permalink: /es/word-curations/
 
   .toggle-btn.active {
     background: #ff00ff;
-    color: #fff;
+    color: #1a1a1a;
   }
 
   /* Overview Section Collapsible */
@@ -202,7 +211,7 @@ permalink: /es/word-curations/
   .overview-section-header h3 {
     margin: 0;
     font-size: 1.2em;
-    color: #ff4500;
+    color: #b33000;
     text-shadow: 1px 1px #000;
   }
 
@@ -393,7 +402,7 @@ permalink: /es/word-curations/
   .year-total {
     font-weight: bold;
     font-size: 1.3em;
-    color: #ff00ff;
+    color: #a000a0;
     text-shadow: 1px 1px #000;
   }
 
@@ -453,7 +462,7 @@ permalink: /es/word-curations/
 
   .mini-month-label {
     font-weight: bold;
-    color: #ff4500;
+    color: #b33000;
     text-align: center;
     font-size: 0.85em;
     margin-bottom: 8px;
@@ -491,7 +500,7 @@ permalink: /es/word-curations/
 
   .legend-title {
     font-weight: bold;
-    color: #ff4500;
+    color: #b33000;
     margin-bottom: 15px;
     font-size: 1.1em;
     text-transform: uppercase;
@@ -609,7 +618,7 @@ permalink: /es/word-curations/
 
   .repeated-table .word-column {
     font-weight: bold;
-    color: #ff4500;
+    color: #b33000;
     min-width: 120px;
   }
 
@@ -652,7 +661,7 @@ permalink: /es/word-curations/
   .letter-label {
     margin-top: 10px;
     font-weight: bold;
-    color: #ff4500;
+    color: #b33000;
     font-size: 1.1em;
   }
 
@@ -712,7 +721,7 @@ permalink: /es/word-curations/
 
   .control-group label {
     font-weight: bold;
-    color: #ff00ff;
+    color: #a000a0;
     font-size: 0.9em;
   }
 
@@ -744,7 +753,7 @@ permalink: /es/word-curations/
   }
 
   #sourceCount {
-    color: #ff00ff;
+    color: #a000a0;
   }
 
   .all-sources-list {
@@ -777,13 +786,13 @@ permalink: /es/word-curations/
 
   .source-item-name {
     font-weight: bold;
-    color: #ff4500;
+    color: #b33000;
     margin-bottom: 5px;
     word-break: break-word;
   }
 
   .source-item-count {
-    color: #00ffff;
+    color: #006b6b;
     font-size: 0.9em;
     font-weight: bold;
   }
@@ -936,7 +945,7 @@ permalink: /es/word-curations/
   }
 
   .milestone-text strong {
-    color: #ff4500;
+    color: #b33000;
   }
 
   .random-word-section {
@@ -1027,7 +1036,7 @@ permalink: /es/word-curations/
     padding: 12px;
     text-align: center;
     text-transform: uppercase;
-    color: #ff4500;
+    color: #b33000;
     border-bottom: 2px solid #ff00ff;
     background: #f9f9f9;
   }
@@ -1072,6 +1081,56 @@ permalink: /es/word-curations/
   .month .month-day-container.active a:hover {
     background-color: #ff00ff;
     color: #fff;
+  }
+
+  /* Small screens: month calendars fit the screen width */
+  @media (max-width: 600px) {
+    .year-container,
+    .year-container .calendar-grid {
+      overflow-x: visible;
+      scroll-snap-type: none;
+    }
+    .year-container .calendar-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 16px 0;
+      padding: 0;
+    }
+    .month {
+      width: 100%;
+      height: auto;
+      padding: 0 0 6px;
+      box-sizing: border-box;
+      scroll-snap-align: none;
+    }
+    .month .month-week {
+      width: 100%;
+    }
+    .month .month-day-container,
+    .month .month-blank-day-container {
+      flex: 1 1 0;
+      width: auto;
+      min-width: 0;
+      height: 34px;
+      line-height: 34px;
+    }
+    .view-toggle-container {
+      position: static;
+      top: auto;
+      margin: 16px 0 12px;
+      padding: 8px 0;
+      background: transparent;
+      border-bottom: none;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .month .month-day-container,
+    .month .month-blank-day-container {
+      height: 28px;
+      line-height: 28px;
+      font-size: 80%;
+    }
   }
 
   h2 {
@@ -1585,19 +1644,25 @@ permalink: /es/word-curations/
         font-size: 14px;
         color: #555;
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         gap: 8px;
+      }
+
+      .source > * {
+        min-width: 0;
       }
 
       .source .translate-toggle {
         margin-left: auto;
       }
 
-      .source-link {
-        color: var(--clr-link);
-        text-decoration: none;
-        font-weight: 500;
+        .source-link {
+    color: var(--clr-link);
+    text-decoration: none;
+    font-weight: 500;
     cursor: pointer;
+    overflow-wrap: anywhere;
   }
 
   .source-link:hover {
@@ -2469,7 +2534,7 @@ permalink: /es/word-curations/
   .word-item-title {
     font-size: 1.3em;
     font-weight: bold;
-    color: #ff4500;
+    color: #b33000;
   }
 
   .word-item-meta {
@@ -2495,7 +2560,7 @@ permalink: /es/word-curations/
 
   .word-item-language.spanish {
     background: #fff9e6;
-    color: #ff00ff;
+    color: #a000a0;
     font-weight: bold;
   }
 

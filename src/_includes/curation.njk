@@ -65,8 +65,13 @@
     font-size: 14px;
     color: #555;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
+  }
+
+  .source > * {
+    min-width: 0;
   }
 
   .source .translate-toggle {
@@ -77,6 +82,7 @@
     color: var(--clr-link);
     text-decoration: none;
     font-weight: 500;
+    overflow-wrap: anywhere;
   }
 
   .source-link:hover {
