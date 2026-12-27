@@ -20,3 +20,10 @@ update-rl-stats.bat
 
 # Translation cache (optional - you may want to commit these)
 # src/_translations/
+# Local Lexicon inference and intermediate vectors
+.lexicon-env/
+.lexicon-cache/
+
+# Python caches
+__pycache__/
+*.py[cod]

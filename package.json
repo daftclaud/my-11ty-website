@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "eleventy --serve",
     "build": "eleventy",
+    "lexicon:atlas": "node tools/lexicon/run.cjs",
     "translate": "node translate-content.js",
     "fetch:rl": "node fetch_rocket_league_stats.js",
     "fetch:books": "node fetch_book_covers.js",
@@ -30,6 +31,7 @@
     "puppeteer-extra-plugin-stealth": "^2.11.2"
   },
   "dependencies": {
-    "firebase-admin": "^13.8.0"
+    "firebase-admin": "^13.8.0",
+    "three": "0.174.0"
   }
 }

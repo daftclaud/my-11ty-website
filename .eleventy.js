@@ -56,11 +56,18 @@ function runContentTranslation() {
 }
 
 // Run detection and translation before build starts
-runSpanishWordDetection();
-fetchRocketLeagueStats();
-runContentTranslation();
+if (!process.env.ELEVENTY_SKIP_REFRESH) {
+  runSpanishWordDetection();
+  fetchRocketLeagueStats();
+  runContentTranslation();
+}
 
 module.exports = function (eleventyConfig) {
+  eleventyConfig.addWatchTarget("./lexicon/");
+  for (const module of ["three.module.min.js", "three.core.min.js"]) {
+    eleventyConfig.addPassthroughCopy({ ["node_modules/three/build/" + module]: "lexicon/" + module });
+  }
+  eleventyConfig.addWatchTarget("./spanish_words_found.json");
   eleventyConfig.addPassthroughCopy("./src/style.css");
   eleventyConfig.addPassthroughCopy("./src/assets");
 

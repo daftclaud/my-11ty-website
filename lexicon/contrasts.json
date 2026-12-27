@@ -1,0 +1,338 @@
+[
+  {
+    "names": [
+      "Ordinary",
+      "Unusual",
+      "Común",
+      "Inusual"
+    ],
+    "sides": [
+      [
+        {
+          "id": "ca421edd24bcdea4551fdc37",
+          "text": "prosaic: commonplace; ordinary."
+        },
+        {
+          "id": "62894953263c7dbaa31fb7f8",
+          "text": "prosaic: commonplace; unromantic."
+        },
+        {
+          "id": "ed23fa313e2a65a753dd6106",
+          "text": "prosaic: everyday, ordinary"
+        },
+        {
+          "id": "14fc3cc712b26004c71e30d5",
+          "text": "quotidian: commonplace, ordinary"
+        },
+        {
+          "id": "5fcb6f87cab0b85041a57f43",
+          "text": "prosaic: commonplace or dull"
+        },
+        {
+          "id": "11057ad810cada47fcce2f54",
+          "text": "prosaic: ordinary and dull; lacking imagination or originality."
+        },
+        {
+          "id": "8bb810747a292f0b43385401",
+          "text": "quotidian: occurring every day; commonplace or ordinary."
+        }
+      ],
+      [
+        {
+          "id": "a0cf0d6ab6657b82a24f53b1",
+          "text": "inusitado: Inusual, extraordinario, no acostumbrado."
+        },
+        {
+          "id": "60e454c43c1b2399b4a2b26e",
+          "text": "inusitado: Que es raro, desacostumbrado o fuera de lo común."
+        },
+        {
+          "id": "883ab40f8a76f52be271ac5c",
+          "text": "inusitado: Que es poco común o que se sale de lo habitual."
+        },
+        {
+          "id": "4a2e061013a71c58b498a6bf",
+          "text": "inusitado: Que no es común, usual o frecuente."
+        },
+        {
+          "id": "f21129418e01116a70ee2386",
+          "text": "inusitado: Que es poco común o que sorprende por su novedad."
+        },
+        {
+          "id": "d8f2d3939cdd7d7dc516a036",
+          "text": "outlandish: looking or sounding bizarre or unfamiliar."
+        },
+        {
+          "id": "1d939448233188442a2d6c1a",
+          "text": "estrambótico: que es muy raro, extravagante o fuera de lo común."
+        },
+        {
+          "id": "ec17ca63223d93772e2ad8a9",
+          "text": "estrambótico: Extravagante, raro o extravagante."
+        },
+        {
+          "id": "3c245384d59165c8686b30a3",
+          "text": "insólito: Que es desacostumbrado, raro o extraordinario."
+        },
+        {
+          "id": "a0a704e40e29a6c8acb04aa0",
+          "text": "unaccustomed: not familiar or usual; out of the ordinary."
+        }
+      ]
+    ]
+  },
+  {
+    "names": [
+      "Brief",
+      "Talkative",
+      "Breve",
+      "Locuaz"
+    ],
+    "sides": [
+      [
+        {
+          "id": "e921844cd556806559b89b47",
+          "text": "laconic: (of a person, speech, or style of writing) using very few words."
+        },
+        {
+          "id": "7cdbaa0acdd4efec876624cb",
+          "text": "laconic: using very few words."
+        },
+        {
+          "id": "33c5d85986e5c84024014cd8",
+          "text": "laconic: using very few words"
+        },
+        {
+          "id": "e1fabc6cc89f40bd0cd9f055",
+          "text": "succinct: (esp. of something written or spoken) briefly and clearly expressed."
+        },
+        {
+          "id": "657934ba47c3dad98b9b3614",
+          "text": "lacónico: Que se expresa con pocas palabras, de manera concisa y breve."
+        }
+      ],
+      [
+        {
+          "id": "3330acb211d9b740802ea0e3",
+          "text": "voluble: (of a person) talking fluently, readily, or incessantly."
+        },
+        {
+          "id": "4fa235207ba1544d64b3c60c",
+          "text": "voluble: speaking or spoken incessantly and fluently."
+        },
+        {
+          "id": "5cbe0a8c738a46c37298b4f5",
+          "text": "garrulous: excessively talkative, especially on trivial matters."
+        },
+        {
+          "id": "7ee05cdd381c6d8223804f8b",
+          "text": "garrulous: given to prosy, rambling, or tedious loquacity : pointlessly or annoyingly talkative"
+        },
+        {
+          "id": "359bae8263d04195add65119",
+          "text": "verborrea: uso excesivo de palabras, especialmente para impresionar o aburrir."
+        }
+      ]
+    ]
+  },
+  {
+    "names": [
+      "Thrifty",
+      "Wasteful",
+      "Ahorrativo",
+      "Derrochador"
+    ],
+    "sides": [
+      [
+        {
+          "id": "a3da09dd45766ffcc6b95793",
+          "text": "parsimonious: unwilling to spend money or use resources; stingy or frugal."
+        },
+        {
+          "id": "8edbbe82f035e2075635970c",
+          "text": "parsimonious: unwilling to spend money or use resources."
+        },
+        {
+          "id": "97ef9f5281cc4b99aca45b91",
+          "text": "frugal: characterized by or reflecting economy in the use of resources"
+        },
+        {
+          "id": "02ffd9d025257ac0af5edc25",
+          "text": "penurious: given to or marked by extreme stinting frugality"
+        }
+      ],
+      [
+        {
+          "id": "e0d43e3b7a3c45030617729c",
+          "text": "profligate: recklessly extravagant or wasteful in the use of resources."
+        },
+        {
+          "id": "57c39d55a483602dde25dca8",
+          "text": "profligate: a person given to wildly extravagant and usually grossly self-indulgent expenditure"
+        },
+        {
+          "id": "ec2eb1ad1dd31eac50aa7ba3",
+          "text": "prodigal: spending money or resources freely and recklessly; wastefully extravagant."
+        },
+        {
+          "id": "b62e0fd69e27baa6742cbb88",
+          "text": "prodigal: characterized by profuse or wasteful expenditure : lavish"
+        },
+        {
+          "id": "23f9f9cba29e432220c10b26",
+          "text": "prodigal: wastefully extravagant."
+        },
+        {
+          "id": "51136170c488ab3ae0301cfe",
+          "text": "spendthrift: a person who spends money in an extravagant, irresponsible way"
+        }
+      ]
+    ]
+  },
+  {
+    "names": [
+      "Scarcity",
+      "Excess",
+      "Escasez",
+      "Exceso"
+    ],
+    "sides": [
+      [
+        {
+          "id": "5732a395e7b516d5c140c9c5",
+          "text": "paucity: the presence of something only in small or insufficient quantities or amounts."
+        },
+        {
+          "id": "2825406a6b087d5b25847c07",
+          "text": "dearth: an inadequate supply; lack"
+        },
+        {
+          "id": "047e2bb18196db254ee22d1a",
+          "text": "dearth: a scarcity or lack of something."
+        },
+        {
+          "id": "1385090b696abe3d797c64f3",
+          "text": "paucity: the presence of something only in small or insufficient quantities or amounts; scarcity."
+        },
+        {
+          "id": "8524510f84a88fa92f47b2f1",
+          "text": "paucity: the presence of something in only small or insufficient quantities or amounts."
+        },
+        {
+          "id": "fcff7aa97269d40e5b743c19",
+          "text": "dearth: an inadequate supply : lack"
+        },
+        {
+          "id": "7dc56b8d5a223485f2cd2611",
+          "text": "paucity: the presence of something only in small or insufficient quantities or amounts; scarcity"
+        },
+        {
+          "id": "91ce5f4da0f6fe00b895e36a",
+          "text": "paucity: scarcity; lack"
+        },
+        {
+          "id": "2a6e7af72004ffeaf1edf2de",
+          "text": "dearth: a scarcity or lack of something"
+        }
+      ],
+      [
+        {
+          "id": "8d49171f6ba7aa73d1b68a44",
+          "text": "plethora: a large or excessive amount of (something)."
+        },
+        {
+          "id": "f5ef1cf497234a99869999d8",
+          "text": "glut: an excessive quantity : oversupply"
+        },
+        {
+          "id": "b50604c0bb036c589b05344f",
+          "text": "glut: an excessive supply or amount of something."
+        }
+      ]
+    ]
+  },
+  {
+    "names": [
+      "Decrease",
+      "Increase",
+      "Disminución",
+      "Aumento"
+    ],
+    "sides": [
+      [
+        {
+          "id": "efb6979ef59928937e497271",
+          "text": "dwindle: diminish gradually in size, amount, or strength."
+        },
+        {
+          "id": "bbccddf0b26b21251a3a68c9",
+          "text": "dwindle: diminish gradually in size, amount or strength."
+        },
+        {
+          "id": "33be859ab8ebd681672ac025",
+          "text": "wane: decrease in rigor, power, or extent; become weaker."
+        },
+        {
+          "id": "664e3ebfaceebd90ac4fe72d",
+          "text": "wane: (especially of a condition or feeling) decrease in vigor, power, or extent; become weaker."
+        },
+        {
+          "id": "bd0970bea6462eb578802777",
+          "text": "menguar: disminuir o reducir algo en cantidad, intensidad o tamaño."
+        },
+        {
+          "id": "d08b3902bd3a5d75aae7dadd",
+          "text": "menguar: Disminuir, hacerse menor o más pequeño."
+        }
+      ],
+      [
+        {
+          "id": "c436c3457edeb93b914222c0",
+          "text": "augment: make (something) greater by adding to it; increase."
+        },
+        {
+          "id": "6eb2fa139fd2f6dba1b4ae79",
+          "text": "acrecentar: aumentar o hacer crecer."
+        },
+        {
+          "id": "0cb38419a4037ed313b46a60",
+          "text": "acrecentar: Aumentar, hacer más grande o intenso."
+        },
+        {
+          "id": "6eba6722057e48c2e4372e29",
+          "text": "acrecentar: Aumentar el tamaño, la cantidad o la intensidad de algo."
+        }
+      ]
+    ]
+  },
+  {
+    "names": [
+      "Poor",
+      "Rich",
+      "Pobre",
+      "Rico"
+    ],
+    "sides": [
+      [
+        {
+          "id": "3c5bc2550fae8a8efd85683c",
+          "text": "impecunious: having little or no money; penniless."
+        },
+        {
+          "id": "6060688bf7a3ba7aa0890971",
+          "text": "penurious: extremely poor; poverty-striken."
+        }
+      ],
+      [
+        {
+          "id": "fe4ce16ad9004c87ea2de494",
+          "text": "moneyed: having much money; affluent."
+        },
+        {
+          "id": "ae27a11d2ec2e9d5bc07ddef",
+          "text": "acaudalado: que tiene gran cantidad de dinero o bienes."
+        }
+      ]
+    ]
+  }
+]

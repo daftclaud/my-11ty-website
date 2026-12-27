@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lexicon — A Cartography of Curiosity · Claudio Del Valle</title>
+<meta name="description" content="Lexicon is an interactive map of my vocabulary collection: over 5,200 word encounters across an Atlas, Timeline, Echoes, and a 3D Universe.">
+<meta name="author" content="Claudio Del Valle">
+<link rel="canonical" href="https://aboutclaudio.com/lexicon/">
+<link rel="alternate" hreflang="en" href="https://aboutclaudio.com/lexicon/">
+<link rel="alternate" hreflang="es-MX" href="https://aboutclaudio.com/lexicon/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://aboutclaudio.com/lexicon/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aboutclaudio.com/lexicon/">
+<meta property="og:title" content="Lexicon — A Cartography of Curiosity · Claudio Del Valle">
+<meta property="og:description" content="Lexicon is an interactive map of my vocabulary collection: over 5,200 word encounters across an Atlas, Timeline, Echoes, and a 3D Universe.">
+<meta property="og:image" content="https://aboutclaudio.com/assets/me.jfif">
+<meta property="og:site_name" content="Claudio Del Valle">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:url" content="https://aboutclaudio.com/lexicon/">
+<meta name="twitter:title" content="Lexicon — A Cartography of Curiosity · Claudio Del Valle">
+<meta name="twitter:description" content="Lexicon is an interactive map of my vocabulary collection: over 5,200 word encounters across an Atlas, Timeline, Echoes, and a 3D Universe.">
+<meta name="twitter:image" content="https://aboutclaudio.com/assets/me.jfif">
+<meta name="theme-color" content="#060d19">
+<link rel="icon" href="/assets/favicon.ico"><style>/*styles*/</style></head>
+<body>
+<header><a id="back" href="/word-curations/">← Word curations</a><span>CLAUDIO DEL VALLE</span></header>
+<main>
+<section><h1>Lexicon<span>.</span></h1><div id="subtitle"></div></section>
+<nav id="views"></nav>
+
+<div id="stage"><canvas id="sky" aria-label="Interactive word map"></canvas><output hidden id="tip"></output>
+<div id="cartography" hidden>
+<canvas id="chart" tabindex="0" aria-label="Atlas"></canvas>
+<div id="districts"></div>
+<div id="route"><button id="homeMap"></button><select id="regions"></select><button id="browse"></button></div>
+<div id="directory" hidden></div>
+<output id="preview" hidden></output>
+<canvas id="mini" width="216" height="124" hidden></canvas>
+</div>
+<div id="tools"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button>
+<button id="reset" aria-label="Reset view">◎</button></div></div>
+<aside>
+<input id="search" type="search" placeholder="Find a word…" aria-label="Find a word" autocomplete="off">
+<div id="results"></div>
+<article><small id="date"></small><small id="language"></small><h2 id="word" aria-live="polite"></h2><p id="meaning"></p><em id="source"></em>
+<button id="neighborhood" hidden></button>
+<div id="evidence" hidden></div>
+<p id="story"></p><div id="history"></div><div id="related" hidden></div></article>
+<button id="discover">✧ &nbsp; Discover a word</button>
+</aside>
+<footer><div id="layers"><select id="layer"></select><select id="axis" hidden></select><span id="scale"></span><button id="exploreLayer" hidden></button></div><div class="summary"><div id="caption"></div><select id="sources"></select></div><div class="time"><button id="play">▶</button><input type="range" id="time" min="0" aria-label="Through date"><output id="until"></output></div>
+<div class="legend"><div id="key"></div><div id="stats"></div></div></footer>
+</main>
+<script type="module">const {contours,regions:regionData,topics,layout,islets,contrasts=[]}=/*contours*/;
+const rows=/*entries*/;
+/*app*/</script></body></html>
