@@ -1,5 +1,5 @@
 {
-  "total_entries": 3355,
+  "total_entries": 3356,
   "unique_sources": 142,
   "categories": {
     "Personal": {
@@ -109,7 +109,7 @@
       }
     },
     "Web/Social/Apps": {
-      "total": 60,
+      "total": 61,
       "sources": {
         "TikTok": 31,
         "Wordle": 10,
@@ -117,7 +117,7 @@
         "AltavozMX": 1,
         "ChatGPT": 5,
         "Definition of imbue": 1,
-        "Instagram reels": 2,
+        "Instagram reels": 3,
         "Slack": 1,
         "Video Deep Learning con Pepe Cantoral PhD.": 1,
         "Facebook": 1,
