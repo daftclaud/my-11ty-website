@@ -1,5 +1,5 @@
 {
-  "total_entries": 3357,
+  "total_entries": 3358,
   "unique_sources": 142,
   "categories": {
     "Personal": {
@@ -25,7 +25,7 @@
       }
     },
     "Non-fiction Books": {
-      "total": 94,
+      "total": 95,
       "sources": {
         "Ruido - Daniel Kahneman, Oliver Siboney, Cass R. Sunstein": 27,
         "The Phoenix Project - Gene Kim": 14,
@@ -38,7 +38,7 @@
         "Freakonomics - Book by Stephen J. Dubner and Steven Levitt": 13,
         "The Undoing Project - Book by Michael Lewis": 21,
         "Hasta que empieza a brillar - Andrés Neuman": 1,
-        "Co-Intelligence - Ethan Mollick": 2
+        "Co-Intelligence - Ethan Mollick": 3
       }
     },
     "Books/Novels": {
